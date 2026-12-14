@@ -510,8 +510,33 @@
                 {#each PLACEHOLDERS as p}<button type="button" onclick={() => insertPlaceholder(p)}>{p}</button>{/each}
               </div>
               <div class="grid2">
-                <label class="check"><input type="checkbox" bind:checked={t.vertical} /> 縦書き</label>
-                <label class="check"><input type="checkbox" bind:checked={t.bold} /> 太字</label>
+                <div class="dir-row">
+                <div class="align-field">
+                  書字方向
+                  <div class="seg" role="radiogroup" aria-label="書字方向">
+                    {#each [true, false] as v (v)}
+                      <button
+                        type="button"
+                        role="radio"
+                        class="labeled"
+                        aria-checked={t.vertical === v}
+                        class:on={t.vertical === v}
+                        onclick={() => (t.vertical = v)}
+                      >
+                        <svg viewBox="0 0 16 16" width="16" height="16" class:rot={v} aria-hidden="true">
+                          <!-- 横書きの行を、縦書きでは90度回して縦の行にする。矢印で文字の進む向きを示す -->
+                          {#each [3, 7.2, 11.4] as y, k}
+                            <rect x="1.5" y={y} width={k === 2 ? 7 : 10} height="1.6" rx="0.5" />
+                          {/each}
+                          <path d="M12.5 1.6 L15 3.8 L12.5 6 Z" />
+                        </svg>
+                        {v ? '縦書き' : '横書き'}
+                      </button>
+                    {/each}
+                  </div>
+                </div>
+                <label class="check bold"><input type="checkbox" bind:checked={t.bold} /> 太字</label>
+                </div>
                 <div class="font">
                   書体
                   <FontPicker bind:value={t.fontFamily} allowDefault />
@@ -927,5 +952,21 @@
   }
   .seg svg.rot {
     transform: rotate(90deg);
+  }
+  .seg button.labeled {
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+  .dir-row {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  .bold {
+    padding-bottom: 5px;
   }
 </style>
