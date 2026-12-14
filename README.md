@@ -3,7 +3,8 @@
 ブラウザで動くはがき作成アプリです。
 ローカルで動作するため、外部にデータは送信されません。
 
-GitHub Pagesで利用可能です
+GitHub Pagesで利用可能です。
+
 https://mikuta0407.github.io/nengaeditor/
 
 ## 主な機能
@@ -80,7 +81,7 @@ docker build -t nenga . && docker run -d --name nenga --restart unless-stopped -
 
 `src/fonts.ts` で SIL OFL の毛筆・楷書系フォント(佑字 肅/舞/朴、解星 特ミン、クレー One、Zen 紅道)を
 `@fontsource` から同梱している(CDN 不使用・オフライン可)。既定は教科書体(Mac は游教科書体、Windows は UD デジタル教科書体、他はクレー One)。
-書体欄の「＋ インストール済みのフォントを追加…」で OS のフォント(衡山毛筆フォント等)を追加でき、宛名・文面のどちらでも選べる(`src/lib/FontPicker.svelte`)。Chrome / Edge では Local Font Access API でフォント一覧から選べる。
+書体欄の「＋ インストール済みのフォントを追加…」で OS のフォントを追加でき、宛名・文面のどちらでも選べる(`src/lib/FontPicker.svelte`)。Chrome / Edge では Local Font Access API でフォント一覧から選べる。
 印刷前に `document.fonts.load()` で印刷する文字のフォントを読み込んでから `window.print()` する。
 
 ## 印刷

@@ -16,7 +16,7 @@
   import { db, newContact } from './lib/store.svelte'
   import type { Contact, Design } from './lib/types'
 
-  type Tab = 'contacts' | 'design' | 'sender' | 'print' | 'data' | 'settings'
+  type Tab = 'contacts' | 'sender' | 'design' | 'print' | 'data' | 'settings'
   let tab = $state<Tab>('contacts')
 
   /** 宛先未選択時のプレビュー用 (敬称だけが表示されないよう空にする) */
@@ -138,8 +138,8 @@
     <h1>年賀状</h1>
     <nav>
       <button class:active={tab === 'contacts'} onclick={() => (tab = 'contacts')}>住所録・宛名</button>
-      <button class:active={tab === 'design'} onclick={() => (tab = 'design')}>文面</button>
       <button class:active={tab === 'sender'} onclick={() => (tab = 'sender')}>差出人</button>
+      <button class:active={tab === 'design'} onclick={() => (tab = 'design')}>文面</button>
       <button class:active={tab === 'print'} onclick={() => (tab = 'print')}>印刷調整</button>
       <button class:active={tab === 'data'} onclick={() => (tab = 'data')}>データ</button>
       <button class:active={tab === 'settings'} onclick={() => (tab = 'settings')}>設定</button>
