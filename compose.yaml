@@ -1,0 +1,7 @@
+services:
+  nenga:
+    build: .
+    image: nenga:latest
+    ports:
+      - "18080:80"
+    restart: unless-stopped
