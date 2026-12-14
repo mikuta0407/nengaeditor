@@ -18,19 +18,19 @@ https://mikuta0407.github.io/nengaeditor/
 
 宛名面(縦書きの宛名・連名・差出人を自動でレイアウト)
 
-![住所録と宛名面のプレビュー](docs/screenshots/01-address.png)
+![住所録と宛名面のプレビュー](docs/screenshots/01-address-v2.png)
 
 文面(宛先ごとの `{一言}` を差し込んだプレビュー。赤い帯はフチなし印刷で切れる範囲)
 
-![文面エディタ](docs/screenshots/02-design.png)
+![文面エディタ](docs/screenshots/02-design-v2.png)
 
 住所録の取り込み(列の対応付けと、全件の確認・要確認の印)
 
-![CSVの取り込み](docs/screenshots/03-import.png)
+![CSVの取り込み](docs/screenshots/03-import-v2.png)
 
 フチなし印刷の補正(テスト画像で測った切れ量を入力)
 
-![フチなし印刷の補正](docs/screenshots/04-print.png)
+![フチなし印刷の補正](docs/screenshots/04-print-v2.png)
 
 スクリーンショットの名前・住所・郵便番号はすべて見本用の架空のものです。
 
