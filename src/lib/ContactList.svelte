@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { db, isSampleContact, newContact, removeSamples } from './store.svelte'
+  import { db, newContact } from './store.svelte'
   import { formatZip } from './text'
 
   interface Props {
@@ -25,13 +25,6 @@
     )
   })
 
-  const sampleCount = $derived(db.contacts.filter(isSampleContact).length)
-
-  function clearSamples() {
-    removeSamples()
-    if (selectedId && !db.contacts.some((c) => c.id === selectedId)) onselect(db.contacts[0]?.id ?? null)
-  }
-
   const sendCount = $derived(db.contacts.filter((c) => c.send && !c.mourning).length)
 
   function add() {
@@ -50,12 +43,6 @@
     <input type="search" placeholder="検索" bind:value={query} />
     <button onclick={add}>＋ 追加</button>
   </div>
-  {#if sampleCount}
-    <div class="sample">
-      サンプルの宛先が {sampleCount} 件入っています
-      <button class="link" onclick={clearSamples}>削除する</button>
-    </div>
-  {/if}
   <div class="bulk">
     <span>印刷対象 {sendCount} / {db.contacts.length} 件</span>
     <button class="link" onclick={() => setAll(true)}>全選択</button>
@@ -95,14 +82,6 @@
   .tools input {
     flex: 1;
     min-width: 0;
-  }
-  .sample {
-    margin: 0 8px 6px;
-    padding: 5px 8px;
-    font-size: 12px;
-    background: #fff8e1;
-    border: 1px solid #f0d58a;
-    border-radius: 4px;
   }
   .bulk {
     display: flex;

@@ -92,66 +92,6 @@ export function newTextItem(partial: Partial<TextItem> = {}): TextItem {
   }
 }
 
-/** 初期テンプレート: 縦書きの賀詞・挨拶・日付・一言 */
-
-/** 初期テンプレート: 横向き・横書き */
-
-/** 以前の版が初期データとして入れていたサンプル (残っていれば削除を案内する) */
-export function sampleContacts(): Contact[] {
-  const a = newContact()
-  Object.assign(a, {
-    family: '山田',
-    given: '太郎',
-    familyKana: 'やまだ',
-    givenKana: 'たろう',
-    joint: [
-      { given: '花子', honorific: '様' },
-      { given: '一郎', honorific: 'くん' },
-    ],
-    zip: '1000001',
-    address1: '東京都千代田区千代田1-2-3',
-    address2: 'サンプルマンション101号室',
-    message: '昨年はありがとうございました。\nまた皆さんで遊びに来てください。',
-  })
-  const b = newContact()
-  Object.assign(b, {
-    family: '佐藤',
-    given: '美咲',
-    zip: '5300001',
-    address1: '大阪府大阪市北区梅田3-1-1',
-    company: '株式会社サンプル',
-    department: '営業部',
-  })
-  return [a, b]
-}
-
-export function sampleSender(): Sender {
-  return {
-    family: '鈴木',
-    given: '健',
-    joint: ['裕子'],
-    zip: '2310023',
-    address1: '神奈川県横浜市中区山下町12-34',
-    address2: '',
-  }
-}
-
-/** サンプルの宛先・差出人がそのまま残っているか (以前の版は初期データとして入れていた) */
-export function isSampleContact(c: Contact): boolean {
-  return sampleContacts().some((s) => s.family === c.family && s.given === c.given && s.zip === c.zip && s.address1 === c.address1)
-}
-export function isSampleSender(s: Sender): boolean {
-  const x = sampleSender()
-  return s.family === x.family && s.given === x.given && s.zip === x.zip && s.address1 === x.address1
-}
-
-/** サンプルの宛先を削除し、差出人もサンプルのままなら空にする */
-export function removeSamples() {
-  db.contacts = db.contacts.filter((c) => !isSampleContact(c))
-  if (isSampleSender(db.sender)) db.sender = defaultSender()
-}
-
-
 /** 初期データ: 住所録・差出人・文面はすべて空 */
 function initialData(): AppData {
   return {
@@ -165,12 +105,12 @@ function initialData(): AppData {
   }
 }
 
-/** 保存データを現在の形に補正して読む (項目追加に備えて既定値とマージ) */
 /** 文面の内容比較用 (ID は除く) */
 export function designJson(d: Design): string {
   return JSON.stringify({ ...d, id: '' })
 }
 
+/** 保存データを現在の形に補正して読む (項目追加に備えて既定値とマージ) */
 export function migrate(raw: unknown): AppData {
   const d = raw as Partial<AppData>
   let designs = d.designs ?? []

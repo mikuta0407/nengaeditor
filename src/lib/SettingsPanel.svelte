@@ -12,7 +12,7 @@
       <span>書体(宛名・文面の既定)</span>
       <FontPicker bind:value={st.fontFamily} />
     </div>
-    <div class="sample" style:font-family={st.fontFamily}>謹賀新年 山田太郎 様 一二三</div>
+    <div class="sample" style:font-family={st.fontFamily}>謹賀新年 年賀太郎 様 一二三</div>
     <div class="radios">
       数字:
       <label class="check"><input type="radio" value="kanji" bind:group={st.numberStyle} /> 漢数字 (一ー二ー三)</label>
