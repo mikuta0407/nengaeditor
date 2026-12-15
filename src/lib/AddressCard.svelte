@@ -71,7 +71,11 @@
     return layoutName(
       hasName ? nameSegments(family, style) : toVerticalSegments(family, style),
       people,
-      { ...RECIPIENT_NAME, maxWidth: Math.min(RECIPIENT_NAME.maxWidth, right - left) },
+      // はがきの中央に置けるよう、中央から左右の余裕の小さいほうで幅を決める(足りなければ文字を小さく)
+      {
+        ...RECIPIENT_NAME,
+        maxWidth: Math.min(RECIPIENT_NAME.maxWidth, 2 * Math.min(RECIPIENT_NAME.cx - left, right - RECIPIENT_NAME.cx)),
+      },
       { center: RECIPIENT_NAME.cx, left, right },
       0.3,
       hasName ? settings.nameGap : 0,
