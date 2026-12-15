@@ -8,6 +8,7 @@ import { exportDesigns, importDesigns } from './io/designs'
 import { pruneImages } from './images.svelte'
 import { download } from './io/text'
 import { uid } from './uid'
+import { resetHistory } from './history.svelte'
 import type { Design, ImageItem } from './types'
 
 export const FILE_EXT = '.nenga-design.json'
@@ -28,6 +29,7 @@ function setCurrent(d: Design, doc: Omit<typeof db.designDoc, 'savedJson'>, save
   db.designs = [d]
   db.designDoc = { ...doc, savedJson: saved ? designJson(d) : '' }
   fileHandle = null
+  resetHistory()
   void cleanupImages()
 }
 
@@ -40,6 +42,7 @@ export function closeDesign() {
   db.designs = []
   db.designDoc = { source: 'new', savedJson: '' }
   fileHandle = null
+  resetHistory()
   void cleanupImages()
 }
 

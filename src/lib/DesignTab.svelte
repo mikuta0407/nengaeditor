@@ -8,7 +8,6 @@
   import { db, newTextItem } from './store.svelte'
   import {
     canPickSaveFile,
-    cleanupImages,
     closeDesign,
     confirmDiscard,
     deleteFromLibrary,
@@ -20,6 +19,7 @@
     saveToFile,
     saveToLibrary,
   } from './designDoc.svelte'
+  import { breakMerge, history, redo, undo } from './history.svelte'
   import type { Design, DesignItem, ImageItem, TextItem } from './types'
 
 
@@ -251,7 +251,6 @@
     if (!design || !item) return
     design.items.splice(design.items.indexOf(item), 1)
     selectedItemId = null
-    if (item.type === 'image') cleanupImages()
   }
 
   function duplicateItem() {
@@ -306,6 +305,17 @@
 
   function onkeydown(e: KeyboardEvent) {
     const t = e.target as HTMLElement
+    const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName)
+    // 元に戻す・やり直す (文字入力中は入力欄の取り消しに任せる)
+    if ((e.metaKey || e.ctrlKey) && !e.altKey && !typing && design && !document.querySelector('dialog[open]')) {
+      const k = e.key.toLowerCase()
+      if (k === 'z' || k === 'y') {
+        e.preventDefault()
+        if (k === 'y' || e.shiftKey) redo()
+        else undo()
+        return
+      }
+    }
     if (!item || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName)) return
     const d = e.shiftKey ? 5 : 0.5
     const moves: Record<string, [number, number]> = {
@@ -341,7 +351,7 @@
   ] as const
 </script>
 
-<svelte:window {onkeydown} />
+<svelte:window {onkeydown} onpointerdowncapture={breakMerge} />
 
 <div class="tab">
   <div class="docbar">
@@ -349,6 +359,13 @@
     <button onclick={doSave} disabled={!design}>保存</button>
     <button onclick={showSaveAs} disabled={!design}>名前を付けて保存…</button>
     <button onclick={doClose} disabled={!design}>閉じる</button>
+    <span class="sep"></span>
+    <button class="icon-btn" onclick={undo} disabled={!design || !history.canUndo} title="元に戻す (⌘Z / Ctrl+Z)" aria-label="元に戻す">
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h9a5 5 0 0 1 0 10H8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="icon-btn" onclick={redo} disabled={!design || !history.canRedo} title="やり直す (⇧⌘Z / Ctrl+Y)" aria-label="やり直す">
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="m13 4 4 4-4 4M17 8H8a5 5 0 0 0 0 10h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
     {#if design}
       <span class="docname">
         {design.name}
@@ -674,6 +691,17 @@
     padding: 6px 10px;
     border-bottom: 1px solid var(--border);
     background: var(--panel);
+  }
+  .sep {
+    width: 1px;
+    align-self: stretch;
+    margin: 2px 4px;
+    background: var(--border);
+  }
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
   }
   .docname {
     margin-left: 10px;

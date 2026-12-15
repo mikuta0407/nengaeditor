@@ -10,7 +10,7 @@ https://mikuta0407.github.io/nengaeditor/
 ## 主な機能
 
 - 宛名面: 縦書きの宛名・連名・差出人を自動レイアウト、郵便番号枠、教科書体ほかの書体(OSのフォントも可)
-- 文面: 文字・画像の配置、レイヤー表示切替、宛先ごとの差し込み(`{一言}` など)、ブラウザ内/ファイルへの保存
+- 文面: 文字・画像の配置、レイヤー表示切替、宛先ごとの差し込み(`{一言}` など)、元に戻す/やり直す(⌘Z / ⇧⌘Z)、ブラウザ内/ファイルへの保存
 - 住所録: CSV(筆ぐるめ21 の書き出しでテスト済み)・vCard の取り込み/書き出し
 - 印刷調整: 宛名位置の補正、横向き文面の回転方向、フチなし印刷の切れ量補正とテスト画像
 
@@ -73,6 +73,7 @@ docker build -t nenga . && docker run -d --name nenga --restart unless-stopped -
 | `src/lib/AddressCard.svelte` | 宛名面1枚の描画(画面プレビューと印刷で共通) |
 | `src/lib/store.svelte.ts` | データ(住所録・差出人・設定・文面)と永続化 |
 | `src/lib/designDoc.svelte.ts` | 文面の新規・開く・保存(ブラウザ内 / ファイル) |
+| `src/lib/history.svelte.ts` | 文面の元に戻す・やり直す |
 | `src/lib/DesignTab.svelte` | 文面エディタ(要素のドラッグ・リサイズ・プロパティ) |
 | `src/lib/DesignCard.svelte` | 文面1枚の描画(編集・印刷で共通) |
 | `src/lib/images.svelte.ts` | 文面の画像を IndexedDB に保存(長辺2400pxに縮小) |
