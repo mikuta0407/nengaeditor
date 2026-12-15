@@ -80,8 +80,9 @@ docker build -t nenga . && docker run -d --name nenga --restart unless-stopped -
 
 ## 書体
 
-`src/fonts.ts` で SIL OFL の毛筆・楷書系フォント(佑字 肅/舞/朴、解星 特ミン、クレー One、Zen 紅道)を
-`@fontsource` から同梱している(CDN 不使用・オフライン可)。既定は教科書体(Mac は游教科書体、Windows は UD デジタル教科書体、他はクレー One)。
+`src/fonts.ts` で SIL OFL のフォント 21 書体を `@fontsource` から同梱している(CDN 不使用・オフライン可)。
+書体欄では 教科書体 / 明朝(しっぽり明朝、Zen オールド明朝 など)/ 筆(佑字 肅・舞・朴、ポッタ One)/ 手書き(油性マジック、よもぎ など)/ 丸ゴシック・ポップ に分けて並べている。
+配信サイズを抑えるため、ビルド時に予備の woff を外して woff2 だけにしている(`vite.config.ts`)。既定は教科書体(Mac は游教科書体、Windows は UD デジタル教科書体、他はクレー One)。
 書体欄の「＋ インストール済みのフォントを追加…」で OS のフォントを追加でき、宛名・文面のどちらでも選べる(`src/lib/FontPicker.svelte`)。Chrome / Edge では Local Font Access API でフォント一覧から選べる。
 印刷前に `document.fonts.load()` で印刷する文字のフォントを読み込んでから `window.print()` する。
 

@@ -19,11 +19,26 @@
     "vite": "^8.4.3"
   },
   "dependencies": {
+    "@fontsource/dela-gothic-one": "^5.3.1",
+    "@fontsource/hachi-maru-pop": "^5.3.1",
+    "@fontsource/hina-mincho": "^5.3.1",
+    "@fontsource/kaisei-decol": "^5.3.2",
+    "@fontsource/kaisei-harunoumi": "^5.3.2",
     "@fontsource/kaisei-tokumin": "^5.3.2",
+    "@fontsource/kiwi-maru": "^5.3.2",
     "@fontsource/klee-one": "^5.3.2",
+    "@fontsource/mochiy-pop-one": "^5.3.1",
+    "@fontsource/potta-one": "^5.3.1",
+    "@fontsource/rampart-one": "^5.3.2",
+    "@fontsource/shippori-mincho": "^5.3.1",
+    "@fontsource/yomogi": "^5.3.2",
     "@fontsource/yuji-boku": "^5.3.2",
     "@fontsource/yuji-mai": "^5.3.2",
     "@fontsource/yuji-syuku": "^5.3.2",
-    "@fontsource/zen-kurenaido": "^5.3.2"
+    "@fontsource/yusei-magic": "^5.3.1",
+    "@fontsource/zen-antique": "^5.3.2",
+    "@fontsource/zen-kurenaido": "^5.3.2",
+    "@fontsource/zen-maru-gothic": "^5.3.2",
+    "@fontsource/zen-old-mincho": "^5.3.2"
   }
 }

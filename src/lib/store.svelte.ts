@@ -7,19 +7,39 @@ const KEY = 'nenga:v1'
  * 書体の候補。bundled=true はアプリ同梱(SIL OFL、src/fonts.ts で読み込み)で、どのPCでも同じ見た目になる。
  * それ以外はOSにインストールされている場合のみ有効。
  */
-export const FONT_CHOICES = [
+export const FONT_CHOICES: { label: string; value: string; bundled: boolean; group?: string }[] = [
   // 既定。Mac は游教科書体、Windows は UD デジタル教科書体、どちらも無ければ同梱のクレー One
   {
     label: '教科書体 (おすすめ)',
     value: '"YuKyokasho", "UD Digi Kyokasho N-R", "Klee One", serif',
     bundled: true,
+    group: '教科書体',
   },
-  { label: '佑字 肅 (楷書・毛筆)', value: '"Yuji Syuku", serif', bundled: true },
-  { label: '佑字 舞 (毛筆・柔らかめ)', value: '"Yuji Mai", serif', bundled: true },
-  { label: '佑字 朴 (毛筆・素朴)', value: '"Yuji Boku", serif', bundled: true },
-  { label: '解星 特ミン (筆書き風明朝)', value: '"Kaisei Tokumin", serif', bundled: true },
-  { label: 'クレー One (教科書体)', value: '"Klee One", serif', bundled: true },
-  { label: 'Zen 紅道 (手書き風)', value: '"Zen Kurenaido", sans-serif', bundled: true },
+  { label: 'クレー One (教科書体)', value: '"Klee One", serif', bundled: true, group: '教科書体' },
+  // 明朝: 賀詞や挨拶文を上品に
+  { label: 'しっぽり明朝 (上品・やわらかい)', value: '"Shippori Mincho", serif', bundled: true, group: '明朝' },
+  { label: 'Zen オールド明朝 (古風)', value: '"Zen Old Mincho", serif', bundled: true, group: '明朝' },
+  { label: 'ひな明朝 (かわいい明朝)', value: '"Hina Mincho", serif', bundled: true, group: '明朝' },
+  { label: '解星 デコール (華やか)', value: '"Kaisei Decol", serif', bundled: true, group: '明朝' },
+  { label: '解星 はるのうみ (おだやか)', value: '"Kaisei HarunoUmi", serif', bundled: true, group: '明朝' },
+  { label: '解星 特ミン (筆書き風明朝)', value: '"Kaisei Tokumin", serif', bundled: true, group: '明朝' },
+  { label: 'Zen アンチック (レトロ)', value: '"Zen Antique", serif', bundled: true, group: '明朝' },
+  // 筆
+  { label: '佑字 肅 (楷書・毛筆)', value: '"Yuji Syuku", serif', bundled: true, group: '筆' },
+  { label: '佑字 舞 (毛筆・柔らかめ)', value: '"Yuji Mai", serif', bundled: true, group: '筆' },
+  { label: '佑字 朴 (毛筆・素朴)', value: '"Yuji Boku", serif', bundled: true, group: '筆' },
+  { label: 'ポッタ One (筆・ポップ)', value: '"Potta One", sans-serif', bundled: true, group: '筆' },
+  // 手書き
+  { label: '油性マジック (マーカー手書き)', value: '"Yusei Magic", sans-serif', bundled: true, group: '手書き' },
+  { label: 'はちまるポップ (丸文字)', value: '"Hachi Maru Pop", sans-serif', bundled: true, group: '手書き' },
+  { label: 'よもぎ (ペン手書き)', value: '"Yomogi", sans-serif', bundled: true, group: '手書き' },
+  { label: 'Zen 紅道 (手書き風)', value: '"Zen Kurenaido", sans-serif', bundled: true, group: '手書き' },
+  // 丸ゴシック・ポップ
+  { label: 'キウイ丸 (丸ゴシック・やさしい)', value: '"Kiwi Maru", serif', bundled: true, group: '丸ゴシック・ポップ' },
+  { label: 'Zen 丸ゴシック', value: '"Zen Maru Gothic", sans-serif', bundled: true, group: '丸ゴシック・ポップ' },
+  { label: 'もっちりポップ (太め・かわいい)', value: '"Mochiy Pop One", sans-serif', bundled: true, group: '丸ゴシック・ポップ' },
+  { label: 'Dela Gothic (極太・見出し向け)', value: '"Dela Gothic One", sans-serif', bundled: true, group: '丸ゴシック・ポップ' },
+  { label: 'ランパート One (立体・見出し向け)', value: '"Rampart One", sans-serif', bundled: true, group: '丸ゴシック・ポップ' },
   // 衡山毛筆フォント (opentype.jp、無料・商用可)。再配布条件が明記されていないため同梱せず、各自インストールして使う
   { label: '衡山毛筆 行書 (要インストール)', value: '"KouzanBrushFontGyousyoOTF", "衡山毛筆フォント行書 OTF", serif', bundled: false },
   { label: '衡山毛筆 (要インストール)', value: '"KouzanBrushFontOTF", "衡山毛筆フォント OTF", serif', bundled: false },

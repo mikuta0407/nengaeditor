@@ -38,6 +38,8 @@
   let { value = $bindable(), allowDefault = false }: Props = $props()
 
   const OTHER = '__other'
+  /** 同梱フォント (どのPCでも同じ見た目) の分類 */
+  const BUNDLED_GROUPS = [...new Set(FONT_CHOICES.filter((f) => f.bundled).map((f) => f.group))]
   const uid = $props.id()
   const customs = $derived(db.settings.customFonts)
   const known = $derived(
@@ -75,9 +77,11 @@
 
 <select value={adding ? OTHER : value} {onchange}>
   {#if allowDefault}<option value="">(設定の書体)</option>{/if}
-  <optgroup label="アプリ同梱(どのPCでも同じ)">
-    {#each FONT_CHOICES.filter((f) => f.bundled) as f}<option value={f.value}>{f.label}</option>{/each}
-  </optgroup>
+  {#each BUNDLED_GROUPS as g}
+    <optgroup label={g}>
+      {#each FONT_CHOICES.filter((f) => f.bundled && f.group === g) as f}<option value={f.value}>{f.label}</option>{/each}
+    </optgroup>
+  {/each}
   <optgroup label="OSのフォント">
     {#each FONT_CHOICES.filter((f) => !f.bundled) as f}<option value={f.value}>{f.label}</option>{/each}
   </optgroup>
