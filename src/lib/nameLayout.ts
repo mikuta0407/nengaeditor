@@ -36,6 +36,8 @@ export function layoutName(
   valign: number,
   /** 姓と名の間隔 (文字数) */
   gap = 1,
+  /** 自動で決めた文字サイズに掛ける倍率 */
+  scale = 1,
 ): PlacedText[] {
   if (!people.length) people = [{ given: [], honorific: [] }]
   const fl = family.length
@@ -48,7 +50,7 @@ export function layoutName(
 
   const n = people.length
   const H = area.bottom - area.top
-  const fs = Math.min(area.maxFs, H / units, area.maxWidth / (n * area.colGap))
+  const fs = Math.min(area.maxFs, H / units, area.maxWidth / (n * area.colGap)) * scale
   const colW = fs * area.colGap
   const totalW = colW * n
   let right: number

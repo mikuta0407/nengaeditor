@@ -68,17 +68,23 @@
     const left = settings.printSender
       ? Math.max(RECIPIENT_NAME.minLeft, RECIPIENT_NAME.senderClearLeft + settings.senderOffset.x)
       : RECIPIENT_NAME.minLeft
+    // はがきの中央(+調整分)に置けるよう、中心から左右の余裕の小さいほうで幅を決める(足りなければ文字を小さく)
+    const off = settings.nameOffset
+    const cx = RECIPIENT_NAME.cx + off.x
+    const room = Math.max(12, 2 * Math.min(cx - left, right - cx))
     return layoutName(
       hasName ? nameSegments(family, style) : toVerticalSegments(family, style),
       people,
-      // はがきの中央に置けるよう、中央から左右の余裕の小さいほうで幅を決める(足りなければ文字を小さく)
       {
         ...RECIPIENT_NAME,
-        maxWidth: Math.min(RECIPIENT_NAME.maxWidth, 2 * Math.min(RECIPIENT_NAME.cx - left, right - RECIPIENT_NAME.cx)),
+        top: RECIPIENT_NAME.top + off.y,
+        bottom: RECIPIENT_NAME.bottom + off.y,
+        maxWidth: Math.min(RECIPIENT_NAME.maxWidth, room),
       },
-      { center: RECIPIENT_NAME.cx, left, right },
+      { center: cx, left: -Infinity, right: Infinity },
       0.3,
       hasName ? settings.nameGap : 0,
+      settings.nameScale / 100,
     )
   })
 

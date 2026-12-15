@@ -1,6 +1,7 @@
 <script lang="ts">
   import FontPicker from './FontPicker.svelte'
   import { db } from './store.svelte'
+  import OffsetInput from './OffsetInput.svelte'
 
   const st = $derived(db.settings)
 </script>
@@ -26,6 +27,22 @@
     </div>
   </fieldset>
 
+  <fieldset>
+    <legend>宛名(氏名)の位置・大きさ</legend>
+    <OffsetInput label="位置" offset={st.nameOffset} />
+    <div class="scale">
+      <span class="label">大きさ</span>
+      <input type="range" min="60" max="130" step="1" bind:value={st.nameScale} />
+      <input type="number" min="30" max="200" step="1" bind:value={st.nameScale} aria-label="大きさ (%)" /> %
+      {#if st.nameScale !== 100}
+        <button type="button" class="reset" onclick={() => (st.nameScale = 100)}>100%に戻す</button>
+      {/if}
+    </div>
+    <p class="hint">
+      通常ははがきの左右中央に、収まる大きさで自動配置します。左右に動かすと、その位置で収まる大きさに自動で変わります。大きさはそこからの倍率です。すべての宛先に共通です。
+    </p>
+  </fieldset>
+
   <p class="hint">印刷位置の補正・フチなし印刷・横向き文面の向きは「印刷調整」タブ、取り込み・書き出し・バックアップは「データ」タブにあります。</p>
 </form>
 
@@ -45,6 +62,28 @@
     border: 1px solid var(--border);
     border-radius: 6px;
     background: #fff;
+  }
+  .scale {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .scale .label {
+    width: 8.5em;
+  }
+  .scale input[type='number'] {
+    width: 4.2em;
+    text-align: right;
+  }
+  .scale .reset {
+    font-size: 12px;
+    border: none;
+    background: none;
+    color: var(--accent);
+    padding: 0;
   }
   .radios {
     margin-bottom: 6px;

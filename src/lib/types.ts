@@ -58,6 +58,10 @@ export interface Settings {
   senderZipOffset: Offset
   /** 差出人の住所・氏名の位置調整 (郵便番号は含まない) */
   senderOffset: Offset
+  /** 宛名(氏名)の位置調整 (mm, 右/下が正。左右は中心をずらし、その位置で収まる大きさに決め直す) */
+  nameOffset: Offset
+  /** 宛名(氏名)の大きさ (%, 自動で決まる大きさに対する倍率) */
+  nameScale: number
   printSender: boolean
   /** 印刷時にも郵便番号枠・はがき外形を描く(普通紙での位置合わせ用) */
   printGuides: boolean

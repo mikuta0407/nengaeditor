@@ -64,6 +64,8 @@ function defaultSettings(): Settings {
     recipientZipOffset: { x: 0, y: 0 },
     senderZipOffset: { x: 0, y: 0 },
     senderOffset: { x: 0, y: 0 },
+    nameOffset: { x: 0, y: 0 },
+    nameScale: 100,
     printSender: true,
     printGuides: false,
     designOffset: { x: 0, y: 0 },
