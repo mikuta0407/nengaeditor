@@ -303,11 +303,18 @@
     if (item?.type === 'text') item.text += p
   }
 
+  /** 文字を入力する欄 (⌘Z は入力欄自身の取り消しに任せる)。チェックボックスや色・スライダーは含めない */
+  function isTextField(t: HTMLElement): boolean {
+    if (t.isContentEditable || t.tagName === 'TEXTAREA') return true
+    return t.tagName === 'INPUT' && !['checkbox', 'radio', 'range', 'color', 'button', 'submit', 'file'].includes((t as HTMLInputElement).type)
+  }
+
   function onkeydown(e: KeyboardEvent) {
+    // IME で変換中のキー (確定の Enter・変換候補の矢印など) には反応しない
+    if (e.isComposing || e.keyCode === 229) return
     const t = e.target as HTMLElement
-    const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName)
-    // 元に戻す・やり直す (文字入力中は入力欄の取り消しに任せる)
-    if ((e.metaKey || e.ctrlKey) && !e.altKey && !typing && design && !document.querySelector('dialog[open]')) {
+    // 元に戻す・やり直す
+    if ((e.metaKey || e.ctrlKey) && !e.altKey && !isTextField(t) && design && !document.querySelector('dialog[open]')) {
       const k = e.key.toLowerCase()
       if (k === 'z' || k === 'y') {
         e.preventDefault()

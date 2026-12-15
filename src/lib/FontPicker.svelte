@@ -95,7 +95,7 @@
       list="local-fonts-{uid}"
       placeholder="フォント名 (例: KouzanBrushFontGyousyoOTF)"
       bind:value={newName}
-      onkeydown={(e) => e.key === 'Enter' && (e.preventDefault(), add())}
+      onkeydown={(e) => e.key === 'Enter' && !e.isComposing && e.keyCode !== 229 && (e.preventDefault(), add())}
       style:font-family={newName ? fontValue(newName) : null}
     />
     <button type="button" onclick={loadLocalFonts} title="このPCのフォント一覧を読み込む">一覧</button>

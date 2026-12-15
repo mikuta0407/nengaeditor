@@ -15,6 +15,10 @@ let redoStack: string[] = []
 /** 今の文面の控え */
 let current: string | null = null
 let lastChange = 0
+/** IME で変換中か。変換中の途中経過 (未確定のかな) は 1 回の入力にまとめる */
+let composing = false
+/** 変換が始まって最初の変更か */
+let composeFirst = false
 
 export const history = $state({ canUndo: false, canRedo: false })
 
@@ -47,7 +51,9 @@ function record(json: string | null) {
     return
   }
   const now = Date.now()
-  if (now - lastChange > MERGE_MS) {
+  const merge = composing ? !composeFirst : now - lastChange <= MERGE_MS
+  composeFirst = false
+  if (!merge) {
     undoStack.push(current)
     if (undoStack.length > LIMIT) undoStack.shift()
   }
@@ -76,6 +82,18 @@ export function redo() {
   if (next === undefined || current === null) return
   undoStack.push(current)
   apply(next)
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('compositionstart', () => {
+    composing = true
+    // 前の入力から間が空いていれば、この変換は新しい 1 回として記録する
+    composeFirst = Date.now() - lastChange > MERGE_MS
+  }, true)
+  window.addEventListener('compositionend', () => {
+    composing = false
+    lastChange = Date.now()
+  }, true)
 }
 
 // 文面のどこが変わっても記録する
