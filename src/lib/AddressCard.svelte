@@ -64,7 +64,10 @@
     ]
     // 会社名列(右)と差出人欄(左)の間に収める
     const right = companyCols.leftEdge - 2.5
-    const left = settings.printSender ? RECIPIENT_NAME.senderClearLeft : RECIPIENT_NAME.minLeft
+    // 差出人を右へ動かしたら、宛名がかぶらないようその分だけ左端も下げる
+    const left = settings.printSender
+      ? Math.max(RECIPIENT_NAME.minLeft, RECIPIENT_NAME.senderClearLeft + settings.senderOffset.x)
+      : RECIPIENT_NAME.minLeft
     return layoutName(
       hasName ? nameSegments(family, style) : toVerticalSegments(family, style),
       people,
@@ -135,8 +138,10 @@
     {#each name as p}<VerticalText {...p} />{/each}
 
     {#if settings.printSender}
-      {#each senderAddress.placed as p}<VerticalText {...p} />{/each}
-      {#each senderName as p}<VerticalText {...p} />{/each}
+      <div class="layer" style:transform={mm(settings.senderOffset)}>
+        {#each senderAddress.placed as p}<VerticalText {...p} />{/each}
+        {#each senderName as p}<VerticalText {...p} />{/each}
+      </div>
       <div class="layer" style:transform={mm(settings.senderZipOffset)}>
         {@render zipBoxes(SENDER_ZIP, senderZip, 0.8)}
       </div>

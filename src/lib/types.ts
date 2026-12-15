@@ -56,6 +56,8 @@ export interface Settings {
   recipientZipOffset: Offset
   /** 差出人郵便番号の追加補正 */
   senderZipOffset: Offset
+  /** 差出人の住所・氏名の位置調整 (郵便番号は含まない) */
+  senderOffset: Offset
   printSender: boolean
   /** 印刷時にも郵便番号枠・はがき外形を描く(普通紙での位置合わせ用) */
   printGuides: boolean

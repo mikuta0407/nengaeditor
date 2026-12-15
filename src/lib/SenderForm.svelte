@@ -1,5 +1,6 @@
 <script lang="ts">
   import { db } from './store.svelte'
+  import OffsetInput from './OffsetInput.svelte'
   const s = $derived(db.sender)
 </script>
 
@@ -28,6 +29,13 @@
     <label>建物名など <input bind:value={s.address2} /></label>
   </fieldset>
   <label class="check"><input type="checkbox" bind:checked={db.settings.printSender} /> 差出人を印刷する</label>
+  {#if db.settings.printSender}
+    <fieldset>
+      <legend>位置の調整</legend>
+      <OffsetInput label="住所・氏名" offset={db.settings.senderOffset} />
+      <p class="hint">右/下が＋(mm)。郵便番号は枠に合わせて「印刷調整」タブで調整します。</p>
+    </fieldset>
+  {/if}
 </form>
 
 <style>

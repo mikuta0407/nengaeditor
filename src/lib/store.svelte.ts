@@ -63,6 +63,7 @@ function defaultSettings(): Settings {
     offset: { x: 0, y: 0 },
     recipientZipOffset: { x: 0, y: 0 },
     senderZipOffset: { x: 0, y: 0 },
+    senderOffset: { x: 0, y: 0 },
     printSender: true,
     printGuides: false,
     designOffset: { x: 0, y: 0 },
