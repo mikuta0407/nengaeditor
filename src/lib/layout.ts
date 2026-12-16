@@ -60,11 +60,11 @@ export const RECIPIENT_NAME = {
   maxWidth: 44,
   colGap: 1.2,
   minLeft: 8,
-  senderClearLeft: 36,
+  senderClearLeft: 33,
 }
 
 /** 差出人住所 (下端は差出人の郵便番号枠より上) */
-export const SENDER_ADDRESS = { cx: 31, top: 66, bottom: 119, maxFs: 4.2, minFs: 2.2, lineGap: 1.3 }
+export const SENDER_ADDRESS = { cx: 27.7, top: 66, bottom: 119, maxFs: 4.2, minFs: 2.2, lineGap: 1.3 }
 
 /** 差出人氏名: 右端x, 上端, 下端 */
-export const SENDER_NAME = { right: 23, top: 74, bottom: 119, maxFs: 6.5, maxWidth: 18, colGap: 1.15 }
+export const SENDER_NAME = { right: 19.5, top: 74, bottom: 119, maxFs: 6.5, maxWidth: 18, colGap: 1.15 }
