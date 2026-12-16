@@ -16,6 +16,9 @@ export const FONT_CHOICES: { label: string; value: string; bundled: boolean; gro
     group: '教科書体',
   },
   { label: 'クレー One (教科書体)', value: '"Klee One", serif', bundled: true, group: '教科書体' },
+  // 楷書: 漢字は TW-Kai (全字庫正楷體)。TW-Kai のかなは小さめなので、おすすめはクレー One のかなと組み合わせたもの
+  { label: '正楷書 (漢字は楷書・かなは教科書体)', value: '"TW-Kai Kanji", "Klee One", serif', bundled: true, group: '楷書' },
+  { label: '正楷書 (すべて TW-Kai)', value: '"TW-Kai", serif', bundled: true, group: '楷書' },
   // 明朝: 賀詞や挨拶文を上品に
   { label: 'しっぽり明朝 (上品・やわらかい)', value: '"Shippori Mincho", serif', bundled: true, group: '明朝' },
   { label: 'Zen オールド明朝 (古風)', value: '"Zen Old Mincho", serif', bundled: true, group: '明朝' },

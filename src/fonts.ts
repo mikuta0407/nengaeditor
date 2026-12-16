@@ -1,8 +1,10 @@
-// アプリ同梱フォント (すべて SIL Open Font License 1.1)。
+// アプリ同梱フォント (すべて SIL Open Font License 1.1。TW-Kai も OFL を選んで使用)。
 // unicode-range で分割されているので、実際に使う文字の分だけ読み込まれる。
 // 太字のある書体は 700 (無ければ近い太さ) も読み込み、「太字」を疑似ボールドにしない。
 import '@fontsource/klee-one'
 import '@fontsource/klee-one/600.css'
+// 楷書: TW-Kai (全字庫正楷體) を日本語の文字に絞ったもの (scripts/twkai_subset.py で生成)
+import './assets/fonts/tw-kai/tw-kai.css'
 // 明朝
 import '@fontsource/shippori-mincho'
 import '@fontsource/shippori-mincho/700.css'
