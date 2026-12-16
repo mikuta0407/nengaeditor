@@ -7,6 +7,7 @@
   import DataTab from './lib/DataTab.svelte'
   import PrintTab from './lib/PrintTab.svelte'
   import DesignTab from './lib/DesignTab.svelte'
+  import AddressAdjust from './lib/AddressAdjust.svelte'
   import SenderForm from './lib/SenderForm.svelte'
   import SettingsPanel from './lib/SettingsPanel.svelte'
   import { designSize, fillPlaceholders, usesPlaceholders } from './lib/design'
@@ -30,6 +31,8 @@
   let selectedId = $state<string | null>(db.contacts[0]?.id ?? null)
   let copies = $state(1)
   let showGuides = $state(true)
+  /** 宛名面の位置合わせパネルを開いているか */
+  let adjusting = $state(false)
   let scale = $state(1.6)
 
   const selected = $derived(db.contacts.find((c) => c.id === selectedId) ?? null)
@@ -228,16 +231,22 @@
 
     <section class="preview">
       <div class="preview-tools">
+        <button type="button" class:active={adjusting} aria-pressed={adjusting} onclick={() => (adjusting = !adjusting)}>
+          位置合わせ{adjusting ? 'を閉じる' : '…'}
+        </button>
         <label class="check"><input type="checkbox" bind:checked={showGuides} /> 枠を表示</label>
         <label>
           拡大
           <input type="range" min="1" max="2.6" step="0.1" bind:value={scale} />
         </label>
       </div>
+      {#if adjusting}
+        <AddressAdjust ontest={testPrint} onmore={() => (tab = 'print')} />
+      {/if}
       <div class="stage">
         <div class="scaler" style:width="calc(100mm * {scale})" style:height="calc(148mm * {scale})">
           <div style:transform="scale({scale})" style:transform-origin="0 0">
-            <AddressCard contact={selected ?? blankContact} sender={db.sender} settings={db.settings} guides={showGuides} />
+            <AddressCard contact={selected ?? blankContact} sender={db.sender} settings={db.settings} guides={showGuides || adjusting} />
           </div>
         </div>
       </div>

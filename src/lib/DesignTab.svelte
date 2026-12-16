@@ -487,6 +487,7 @@
           <label class="cutopt"><input type="checkbox" bind:checked={showCut} /> フチなしで切れる範囲</label>
         {/if}
       </div>
+      <div class="canvas-scroll">
       <div class="stage">
         <div class="scaler" style:width="calc({size.w}mm * {scale})" style:height="calc({size.h}mm * {scale})">
           <div style:transform="scale({scale})" style:transform-origin="0 0">
@@ -507,6 +508,7 @@
         ドラッグで移動、右下の丸で大きさ変更(画像は Shift で縦横比を保持)。矢印キーで 0.5mm、Shift+矢印で 5mm
         移動、Delete で削除。
       </p>
+      </div>
     {:else}
       <div class="welcome">
         <h2>文面が開かれていません</h2>
@@ -885,17 +887,32 @@
     font-size: 9px;
     color: var(--muted);
   }
+  /* ツールバーは固定し、はがきの部分だけスクロールする */
   .canvas-pane {
-    overflow: auto;
-    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .canvas-pane > .welcome {
+    margin: 14px 18px;
   }
   .canvas-tools {
+    flex: none;
     display: flex;
     gap: 12px;
     align-items: center;
     flex-wrap: wrap;
-    margin-bottom: 10px;
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--border);
     font-size: 13px;
+  }
+  .canvas-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 14px 18px;
   }
   .stage {
     display: inline-block;

@@ -156,6 +156,11 @@ aside {
   margin-bottom: 10px;
   font-size: 13px;
 }
+.preview-tools button.active {
+  background: #fde8eb;
+  border-color: #c8102e;
+  color: #c8102e;
+}
 .preview .hint {
   max-width: calc(100mm * 1.6);
 }
