@@ -75,7 +75,7 @@ export function layoutName(
   return out
 }
 
-/** 住所2行(1行目+建物名)の配置。建物名は最大3文字分下げる */
+/** 住所2行(1行目+建物名)の配置。建物名は下寄せ */
 export function layoutAddress(
   line1: Segment[],
   line2: Segment[],
@@ -92,7 +92,7 @@ export function layoutAddress(
     cx -= fs * area.lineGap
   }
   push(line1, 0)
-  const room = Math.floor(H / fs) - line2.length
-  push(line2, Math.max(0, Math.min(3, room)))
+  // 2行目 (建物名など) は下に寄せる (下端を欄の下端にそろえる)
+  push(line2, Math.max(0, H / fs - line2.length))
   return { placed, fs, leftEdge: cx + fs * area.lineGap - fs / 2 }
 }

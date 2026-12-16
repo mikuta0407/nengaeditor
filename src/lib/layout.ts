@@ -1,9 +1,10 @@
 /**
  * はがき宛名面のレイアウト定数 (単位: mm, 原点は左上, 縦置き 100×148)
  *
- * 宛先の郵便番号枠は日本郵便の推奨様式(上端から12mm, 右端から8mm, 許容±1.5mm)を基準にしている。
- * 枠幅・ピッチや差出人枠は実物の年賀はがきの実測値ではないので、普通紙に枠付きで試し印刷して
- * 実物と重ね、設定の「位置補正」で合わせる前提。
+ * 宛先の郵便番号枠は日本郵便の様式 (上端から12mm・右端から8mm, 枠は縦8mm×横5.7mm,
+ * 前3桁のピッチ7.0mm・後4桁のピッチ6.8mm)。
+ * 差出人の郵便番号枠・くじ欄の位置は年賀はがきの版面 (筆ぐるめの宛名面の表示) から実測した値。
+ * 個体差やプリンタの癖は、普通紙に枠付きで試し印刷して実物と重ね、設定の「位置補正」で合わせる。
  */
 
 export const CARD = { width: 100, height: 148 }
@@ -35,10 +36,10 @@ function zipBoxes(
 }
 
 /** 宛先郵便番号枠 (7桁) */
-export const RECIPIENT_ZIP = zipBoxes(12, 8, 44.0, 5.7, 7.0, 92.0, 5.4, 6.8)
+export const RECIPIENT_ZIP = zipBoxes(12, 8, 44.0, 5.7, 7.0, 92.0, 5.7, 6.8)
 
-/** 差出人郵便番号枠 (7桁) */
-export const SENDER_ZIP = zipBoxes(128, 6, 5.0, 3.6, 4.0, 33.6, 3.6, 4.0)
+/** 差出人郵便番号枠 (7桁)。年賀はがきでは左下のくじ番号欄 (上端 約133mm) のすぐ上にある */
+export const SENDER_ZIP = zipBoxes(122.1, 6.8, 5.9, 3.95, 3.95, 34.7, 3.94, 3.94)
 
 /** 宛先住所: 1行目の列中心x, 上端, 下端 */
 export const RECIPIENT_ADDRESS = { cx: 86.5, top: 27, bottom: 118, maxFs: 6.2, minFs: 2.8, lineGap: 1.35 }
@@ -51,7 +52,8 @@ export const RECIPIENT_COMPANY = { top: 34, bottom: 118, maxFs: 5.2 }
  * 差出人を印刷する場合は左端を senderClearLeft 以上に制限する
  */
 export const RECIPIENT_NAME = {
-  cx: 50,
+  // はがきの中心 (50mm) より少し右。左上の切手欄・左下の差出人欄を避けた余白の中央で、筆ぐるめの配置とも合う
+  cx: 53,
   top: 30,
   bottom: 128,
   maxFs: 11.5,
@@ -61,8 +63,8 @@ export const RECIPIENT_NAME = {
   senderClearLeft: 36,
 }
 
-/** 差出人住所 */
-export const SENDER_ADDRESS = { cx: 31, top: 72, bottom: 124, maxFs: 4.2, minFs: 2.2, lineGap: 1.3 }
+/** 差出人住所 (下端は差出人の郵便番号枠より上) */
+export const SENDER_ADDRESS = { cx: 31, top: 66, bottom: 119, maxFs: 4.2, minFs: 2.2, lineGap: 1.3 }
 
 /** 差出人氏名: 右端x, 上端, 下端 */
-export const SENDER_NAME = { right: 23, top: 80, bottom: 124, maxFs: 6.5, maxWidth: 18, colGap: 1.15 }
+export const SENDER_NAME = { right: 23, top: 74, bottom: 119, maxFs: 6.5, maxWidth: 18, colGap: 1.15 }
