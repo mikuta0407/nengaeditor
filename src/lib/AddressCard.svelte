@@ -85,6 +85,7 @@
       0.3,
       hasName ? settings.nameGap : 0,
       settings.nameScale / 100,
+      hasName ? 1.8 : 0,
     )
   })
 
@@ -106,6 +107,8 @@
       { right: Math.min(SENDER_NAME.right, senderAddress.leftEdge - 1.5) },
       1,
       settings.nameGap,
+      1,
+      1.9,
     ),
   )
 

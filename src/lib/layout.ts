@@ -41,8 +41,8 @@ export const RECIPIENT_ZIP = zipBoxes(12, 8, 44.0, 5.7, 7.0, 92.0, 5.7, 6.8)
 /** 差出人郵便番号枠 (7桁)。年賀はがきでは左下のくじ番号欄 (上端 約133mm) のすぐ上にある */
 export const SENDER_ZIP = zipBoxes(122.1, 6.8, 5.9, 3.95, 3.95, 34.7, 3.94, 3.94)
 
-/** 宛先住所: 1行目の列中心x, 上端, 下端 */
-export const RECIPIENT_ADDRESS = { cx: 86.5, top: 27, bottom: 118, maxFs: 6.2, minFs: 2.8, lineGap: 1.35 }
+/** 宛先住所: 1行目の列中心x, 上端, 下端 (位置・文字サイズ・行間は筆ぐるめの組版から実測) */
+export const RECIPIENT_ADDRESS = { cx: 85.2, top: 25.5, bottom: 122.6, maxFs: 7.3, minFs: 2.8, lineGap: 0.92 }
 
 /** 会社名・部署の列 (住所の左) */
 export const RECIPIENT_COMPANY = { top: 34, bottom: 118, maxFs: 5.2 }
@@ -53,10 +53,10 @@ export const RECIPIENT_COMPANY = { top: 34, bottom: 118, maxFs: 5.2 }
  */
 export const RECIPIENT_NAME = {
   // はがきの中心 (50mm) より少し右。左上の切手欄・左下の差出人欄を避けた余白の中央で、筆ぐるめの配置とも合う
-  cx: 53,
+  cx: 52.6,
   top: 30,
-  bottom: 128,
-  maxFs: 11.5,
+  bottom: 124,
+  maxFs: 12.5,
   maxWidth: 44,
   colGap: 1.2,
   minLeft: 8,
@@ -64,7 +64,7 @@ export const RECIPIENT_NAME = {
 }
 
 /** 差出人住所 (下端は差出人の郵便番号枠より上) */
-export const SENDER_ADDRESS = { cx: 27.7, top: 66, bottom: 119, maxFs: 4.2, minFs: 2.2, lineGap: 1.3 }
+export const SENDER_ADDRESS = { cx: 27.7, top: 64.6, bottom: 115.9, maxFs: 4.2, minFs: 2.2, lineGap: 1.3 }
 
 /** 差出人氏名: 右端x, 上端, 下端 */
-export const SENDER_NAME = { right: 19.5, top: 74, bottom: 119, maxFs: 6.5, maxWidth: 18, colGap: 1.15 }
+export const SENDER_NAME = { right: 19.5, top: 74, bottom: 113.4, maxFs: 6.5, maxWidth: 18, colGap: 1.15 }
