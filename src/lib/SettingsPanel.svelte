@@ -25,6 +25,9 @@
       <label class="check"><input type="radio" value={0.5} bind:group={st.nameGap} /> 半角(0.5文字)</label>
       <label class="check"><input type="radio" value={1} bind:group={st.nameGap} /> 全角(1文字)</label>
     </div>
+    <label class="check">
+      <input type="checkbox" bind:checked={st.omitPrefecture} /> 宛先の住所の都道府県名を省略する(郵便番号がある宛先のみ。筆ぐるめと同じ)
+    </label>
   </fieldset>
 
   <fieldset>

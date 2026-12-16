@@ -83,6 +83,7 @@ function defaultSettings(): Settings {
     customFonts: [],
     numberStyle: 'kanji',
     nameGap: 1,
+    omitPrefecture: true,
     offset: { x: 0, y: 0 },
     recipientZipOffset: { x: 0, y: 0 },
     senderZipOffset: { x: 0, y: 0 },

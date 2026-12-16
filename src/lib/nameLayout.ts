@@ -55,7 +55,12 @@ export function layoutName(
 
   const n = people.length
   const H = area.bottom - area.top
-  const fs = Math.min(area.maxFs, H / units, area.maxWidth / (n * area.colGap)) * scale
+  const byWidth = area.maxWidth / (n * area.colGap)
+  // 割り付けるときは、長い名前でも小さくしすぎず、文字の間を詰めて収める (筆ぐるめと同じ: 7文字から少しずつ小さく)
+  const fs =
+    (spread > 0
+      ? Math.min(area.maxFs * Math.min(1, (6.6 / (fl + mg + mh)) ** 0.45), byWidth)
+      : Math.min(area.maxFs, H / units, byWidth)) * scale
   const colW = fs * area.colGap
   const totalW = colW * n
   let right: number
@@ -107,7 +112,8 @@ function spreadName(
   const weights: number[] = []
   for (let k = 1; k < n; k++) weights.push(fl && mg && k === fl ? 1 + 0.3 * gap : 1)
   const sumW = weights.reduce((a, b) => a + b, 0)
-  const unit = sumW ? Math.max(0, Math.min((H - n * fs) / sumW, fs * (spread - 1))) : 0
+  // 欄に収まらなければ文字の間を詰める (文字送りは最小で文字サイズの0.75倍)
+  const unit = sumW ? Math.max(-0.25 * fs, Math.min((H - n * fs) / sumW, fs * (spread - 1))) : 0
   const extent = n * fs + unit * sumW
   const slots: number[] = []
   let y = top + (H - extent) * valign
@@ -140,23 +146,46 @@ function spreadName(
 }
 
 /** 住所2行(1行目+建物名)の配置。建物名は下寄せ */
+export interface AddressArea {
+  /** 1行のときの列中心x */
+  cx: number
+  top: number
+  /** 下端 (2行目は下端をここにそろえる) */
+  bottom: number
+  maxFs: number
+  minFs: number
+  /** 2行目の列の間隔 (文字サイズに対する倍率)。two が無いときに使う */
+  lineGap: number
+  /** 2行のときの配置 (列の位置は文字サイズによらず固定) */
+  two?: { cx1: number; cx2: number; maxFs: number; line1Bottom: number; line2Bottom: number }
+}
+
 export function layoutAddress(
   line1: Segment[],
   line2: Segment[],
-  area: { cx: number; top: number; bottom: number; maxFs: number; minFs: number; lineGap: number },
+  area: AddressArea,
 ): { placed: PlacedText[]; fs: number; leftEdge: number } {
   const H = area.bottom - area.top
-  const longest = Math.max(1, line1.length, line2.length)
-  const fs = Math.max(area.minFs, Math.min(area.maxFs, H / longest))
   const placed: PlacedText[] = []
-  let cx = area.cx
-  const push = (segs: Segment[], indentChars: number) => {
-    if (!segs.length) return
-    placed.push({ segs, cx, top: area.top + indentChars * fs, height: segs.length * fs, fs, justify: false })
-    cx -= fs * area.lineGap
+  const col = (segs: Segment[], cx: number, top: number, fs: number) =>
+    placed.push({ segs, cx, top, height: segs.length * fs, fs, justify: false })
+
+  if (!line2.length || !line1.length) {
+    const segs = line1.length ? line1 : line2
+    const fs = Math.max(area.minFs, Math.min(area.maxFs, H / Math.max(1, segs.length)))
+    if (segs.length) col(segs, area.cx, area.top, fs)
+    return { placed, fs, leftEdge: area.cx - fs / 2 }
   }
-  push(line1, 0)
-  // 2行目 (建物名など) は下に寄せる (下端を欄の下端にそろえる)
-  push(line2, Math.max(0, H / fs - line2.length))
-  return { placed, fs, leftEdge: cx + fs * area.lineGap - fs / 2 }
+
+  // 2行: 1行目は上から、2行目 (建物名など) は下端を欄の下端にそろえる
+  const t = area.two
+  const cx1 = t ? t.cx1 : area.cx
+  const maxFs = t ? t.maxFs : area.maxFs
+  const H1 = t ? t.line1Bottom - area.top : H
+  const bottom2 = t ? t.line2Bottom : area.bottom
+  const fs = Math.max(area.minFs, Math.min(maxFs, H1 / line1.length, (bottom2 - area.top) / line2.length))
+  const cx2 = t ? t.cx2 : cx1 - fs * area.lineGap
+  col(line1, cx1, area.top, fs)
+  col(line2, cx2, Math.max(area.top, bottom2 - line2.length * fs), fs)
+  return { placed, fs, leftEdge: cx2 - fs / 2 }
 }

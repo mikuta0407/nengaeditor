@@ -1,11 +1,12 @@
 <script lang="ts">
   import type { Contact, Sender, Settings } from './types'
-  import { nameSegments, normalizeZip, toVerticalSegments } from './text'
+  import { nameSegments, normalizeZip, stripPrefecture, toVerticalSegments } from './text'
   import { layoutAddress, layoutName } from './nameLayout'
   import VerticalText from './VerticalText.svelte'
   import {
     CARD,
     RECIPIENT_ADDRESS,
+    RECIPIENT_ADDRESS_CX_JOINT,
     RECIPIENT_COMPANY,
     RECIPIENT_NAME,
     RECIPIENT_ZIP,
@@ -29,9 +30,16 @@
   // ---- 宛先 ----
   const address = $derived(
     layoutAddress(
-      toVerticalSegments(contact.address1, style),
+      toVerticalSegments(
+        settings.omitPrefecture && normalizeZip(contact.zip).length === 7
+          ? stripPrefecture(contact.address1)
+          : contact.address1,
+        style,
+      ),
       toVerticalSegments(contact.address2, style),
-      RECIPIENT_ADDRESS,
+      contact.joint.some((j) => j.given.trim())
+        ? { ...RECIPIENT_ADDRESS, cx: RECIPIENT_ADDRESS_CX_JOINT }
+        : RECIPIENT_ADDRESS,
     ),
   )
 
@@ -70,7 +78,7 @@
       : RECIPIENT_NAME.minLeft
     // はがきの中央(+調整分)に置けるよう、中心から左右の余裕の小さいほうで幅を決める(足りなければ文字を小さく)
     const off = settings.nameOffset
-    const cx = RECIPIENT_NAME.cx + off.x
+    const cx = (address.placed.length > 1 ? RECIPIENT_NAME.cxTwoLines : RECIPIENT_NAME.cx) + off.x
     const room = Math.max(12, 2 * Math.min(cx - left, right - cx))
     return layoutName(
       hasName ? nameSegments(family, style) : toVerticalSegments(family, style),
@@ -85,7 +93,7 @@
       0.3,
       hasName ? settings.nameGap : 0,
       settings.nameScale / 100,
-      hasName ? 1.8 : 0,
+      hasName ? Infinity : 0,
     )
   })
 

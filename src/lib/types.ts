@@ -50,6 +50,8 @@ export interface Settings {
   numberStyle: NumberStyle
   /** 宛名・差出人の姓と名の間隔 (文字数: 0 / 0.5 / 1) */
   nameGap: number
+  /** 宛先の住所から都道府県名を省く (郵便番号があるときだけ) */
+  omitPrefecture: boolean
   /** 全体の印刷位置補正 (mm, 右/下が正) */
   offset: Offset
   /** 宛先郵便番号の追加補正 */
